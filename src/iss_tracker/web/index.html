@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISS Globe Visualizer</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      window.__issVisualizerBooted = false;
+      window.addEventListener("DOMContentLoaded", () => {
+        window.setTimeout(() => {
+          if (!window.__issVisualizerBooted) {
+            const status = document.getElementById("status");
+            if (status) {
+              status.textContent =
+                "Frontend failed to load. Hard refresh the page to pick up the local Three.js files.";
+            }
+          }
+        }, 2500);
+      });
+    </script>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">Live Orbit Snapshot</p>
+        <h1>ISS Above Earth</h1>
+        <p class="lede">
+          A live Three.js view of the International Space Station positioned above a rotating globe using current orbital data.
+        </p>
+        <label class="timeline" for="time-slider">
+          <span>Time Offset</span>
+          <strong id="time-label">Now</strong>
+        </label>
+        <input id="time-slider" class="time-slider" type="range" min="-180" max="180" step="5" value="0" />
+        <dl class="stats">
+          <div>
+            <dt>Latitude</dt>
+            <dd id="latitude">--</dd>
+          </div>
+          <div>
+            <dt>Longitude</dt>
+            <dd id="longitude">--</dd>
+          </div>
+          <div>
+            <dt>Altitude</dt>
+            <dd id="altitude">--</dd>
+          </div>
+          <div>
+            <dt>Updated</dt>
+            <dd id="timestamp">--</dd>
+          </div>
+        </dl>
+        <p id="status" class="status">Loading live ISS position…</p>
+      </section>
+      <section class="scene-shell">
+        <div id="scene" class="scene"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

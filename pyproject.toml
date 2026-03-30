@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iss-tracker"
+version = "0.1.0"
+description = "CLI tool that reports the next ISS pass for a location."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "requests>=2.31,<3",
+  "skyfield>=1.49,<2",
+]
+
+[project.scripts]
+iss-tracker = "iss_tracker.cli:main"
+iss-visualizer = "iss_tracker.visualizer:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"iss_tracker.web" = ["*.html", "*.css", "*.js", "vendor/*.js", "vendor/controls/*.js", "assets/*.jpg"]
